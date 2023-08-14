@@ -49,22 +49,28 @@ Configures the specific channel of the LED driver.
 
 Clears the LED driver buffer.
 
-## Usage
+## Usage for Arduino
 
 ```cpp
 #include <Eridevices_LED_Driver.h>
-
+#define SDI 2
+#define CLK 3
+#define LE  4
+#define OE  5
+#define MAX_OUTPUTS 16
 // Create an instance of the LED driver
-Eridevices_LED_Driver<uint8_t, 16> ledDriver(2, 3, 4, 5);
+Eridevices_LED_Driver<uint8_t, MAX_OUTPUTS> ledDriver(SDI, CLK, LE, OE);
 
-// Get the maximum number of outputs
-uint8_t maxOutputs = ledDriver.get_number_outputs();
+void setup ()
+{
 
-// Configure a specific channel
-ledDriver.set_channel(2);
-
-// Perform bit shifting
-ledDriver.set_shift_driver(1, 5, 1);
-
-// Clear the buffer
-ledDriver.clear_buffer();
+}
+void loop ()
+{
+   // Configure a specific channel
+   ledDriver.set_channel(1);
+   delay(1000);
+   // Clear the buffer
+   ledDriver.clear_buffer();
+   delay(1000);
+}
